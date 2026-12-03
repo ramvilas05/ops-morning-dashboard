@@ -20,6 +20,17 @@ npm test
 
 There are no secrets and no `.env` file.
 
+### Running it as one deployed service
+
+For a hosted copy, the API can also serve the built page, so only one process is needed:
+
+```bash
+npm install --include=dev && npm run build
+npm start
+```
+
+This serves the page and the API together on `PORT` (default 3001).
+
 ## What's on the page and why
 
 From top to bottom:

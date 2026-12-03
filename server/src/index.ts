@@ -1,5 +1,5 @@
 import express from "express";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { cleanUsage } from "./clean.js";
@@ -81,6 +81,17 @@ app.get("/api/summary", (req, res) => {
 app.use("/api", (_req, res) => {
   res.status(404).json({ error: "Not found" });
 });
+
+// In production there is no Vite dev server, so the API also serves the built
+// page (created by `npm run build`). In development this folder doesn't exist
+// and Vite serves the page instead.
+const WEB_DIST = path.resolve(here, "../../web/dist");
+if (existsSync(path.join(WEB_DIST, "index.html"))) {
+  app.use(express.static(WEB_DIST));
+  app.get(/.*/, (_req, res) => {
+    res.sendFile(path.join(WEB_DIST, "index.html"));
+  });
+}
 
 app.listen(PORT, () => {
   console.log(
