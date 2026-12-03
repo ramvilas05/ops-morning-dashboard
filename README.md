@@ -4,7 +4,7 @@ A one-page dashboard for an operations lead who has 10 minutes each morning and 
 
 ## How to run
 
-You need Node 20 or newer.
+You need Node 22 (the version I built and tested on).
 
 ```bash
 npm install && npm run dev
@@ -91,7 +91,7 @@ One thing I deliberately did not clean: `search` gets much worse from 21 Oct (er
 - **Tests:** 24 Vitest tests using small inline fixtures. `cleanUsage` has one test per issue above plus the ones I guarded against. The metric tests cover the rate calculation, the comparison windows, and the attention rule, including the two cases that should not be flagged.
 - **By hand:** for `search` over 24–30 Oct I added up the raw file myself: 42,156 errors out of 1,564,182 requests, which is 2.70%. The API returns the same three numbers.
 - **Endpoints:** I started the app with the one command and called each endpoint with curl, including an unknown service and a bad date.
-- **The page:** I opened it in a browser and checked it against the API output.
+- **The page:** I opened the default all-services view in a browser and checked it against the API output.
 - **Not tied to this file:** I searched the source for service names and dates. There are none outside the tests.
 
 I did not write tests for the React components, and I did not test the page in more than one browser.
