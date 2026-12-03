@@ -2,6 +2,10 @@
   "name": "ops-morning-dashboard",
   "private": true,
   "version": "1.0.0",
+  "description": "Morning health check page for service usage data: Express API + React page",
+  "engines": {
+    "node": ">=22"
+  },
   "workspaces": ["server", "web"],
   "scripts": {
     "dev": "concurrently -k -n api,web -c blue,green \"npm run dev -w server\" \"npm run dev -w web\"",
